@@ -1,6 +1,18 @@
 # Changelog
 
 
+## v1.10.3
+
+[compare changes](https://undefined/undefined/compare/v1.10.2...v1.10.3)
+
+### 🩹 Fixes
+
+- Send audio files to the media picker as audio (466df84)
+
+### ❤️ Contributors
+
+- Sebastian Langer <sebastian.langer@laioutr.com>
+
 ## v1.10.2
 
 [compare changes](https://undefined/undefined/compare/v1.10.1...v1.10.2)
