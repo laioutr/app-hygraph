@@ -38,6 +38,13 @@ export const mapHygraphMedia = (asset: HygraphAsset): Media => {
       alt: filenameToAlt(asset.fileName),
     };
   }
+  if (mimeType.startsWith('audio/')) {
+    return {
+      type: 'audio',
+      sources: [{ provider: 'hygraph', src: asset.url, format: mimeType, streaming: 'progressive' }],
+      alt: filenameToAlt(asset.fileName),
+    };
+  }
   return {
     type: 'image',
     sources: [

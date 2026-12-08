@@ -68,4 +68,24 @@ describe('mapHygraphMedia', () => {
     expect(media.sources[0]).toMatchObject({ provider: 'none' });
     expect(MediaSchema.safeParse(media).success).toBe(true);
   });
+
+  it('maps an audio file to a schema-valid MediaAudio', () => {
+    const audio = {
+      url: 'https://media.graphassets.com/jkl',
+      fileName: 'radio_episode_12.mp3',
+      mimeType: 'audio/mpeg',
+      width: null,
+      height: null,
+      handle: 'jkl',
+    };
+
+    const media = mapHygraphMedia(audio);
+
+    expect(media).toEqual({
+      type: 'audio',
+      sources: [{ provider: 'hygraph', src: audio.url, format: 'audio/mpeg', streaming: 'progressive' }],
+      alt: 'Radio episode 12',
+    });
+    expect(MediaSchema.safeParse(media).success).toBe(true);
+  });
 });
